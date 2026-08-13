@@ -1,0 +1,36 @@
+import asyncio
+import os
+
+from aiogram import Bot, Dispatcher
+from aiogram.types import ChatJoinRequest, FSInputFile
+
+
+TOKEN = os.getenv("TOKEN")
+
+bot = Bot(token=TOKEN)
+dp = Dispatcher()
+
+
+@dp.chat_join_request()
+async def approve_request(request: ChatJoinRequest):
+    # Одобряем заявку
+    await bot.approve_chat_join_request(
+        chat_id=request.chat.id,
+        user_id=request.from_user.id
+    )
+
+    # Отправляем голосовое после одобрения
+    voice = FSInputFile("voice.ogg")
+
+    await bot.send_voice(
+        chat_id=request.chat.id,
+        voice=voice
+    )
+
+
+async def main():
+    await dp.start_polling(bot)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
