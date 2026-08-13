@@ -12,20 +12,23 @@ dp = Dispatcher()
 
 
 @dp.chat_member()
-async def user_joined_after_approval(update: ChatMemberUpdated):
+async def member_update(update: ChatMemberUpdated):
+    # Проверяем, что человек вошёл именно после одобрения заявки
+    if not update.via_join_request:
+        return
 
-    # Проверяем, что пользователь действительно вошёл
-    # после одобрения заявки администратором
-    if (
-        update.via_join_request is True
-        and update.new_chat_member.status == "member"
-    ):
-        voice = FSInputFile("voice.ogg")
+    # Проверяем, что новый статус — участник
+    if update.new_chat_member.status != "member":
+        return
 
-        await bot.send_voice(
-            chat_id=update.chat.id,
-            voice=voice
-        )
+    # Голосовое должно лежать рядом с bot.py
+    voice = FSInputFile("voice.ogg")
+
+    # Отправляем голосовое в чат
+    await bot.send_voice(
+        chat_id=update.chat.id,
+        voice=voice
+    )
 
 
 async def main():
