@@ -7,6 +7,9 @@ from aiogram.types import ChatMemberUpdated, FSInputFile
 
 TOKEN = os.getenv("TOKEN")
 
+print("BOT STARTED")
+print("TOKEN EXISTS:", bool(TOKEN))
+
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
